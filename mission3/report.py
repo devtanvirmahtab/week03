@@ -15,5 +15,21 @@ orders = [
      "items": [{"name": "T-shirt", "price": 350, "qty": 4}]},
 ]
 
+total_sell_amount  = 0
+total_devlivery_amount = 0
+
+print("==============================")
+print("========== Report ===========")
+print("=============================")
+
+print("Total amout per order")
 for x in orders:
     print(f"#{x['id']} → ৳ {shop_utils.order_total(x)}")
+    for details in x["items"]:
+        total_sell_amount += (details["price"] * details["qty"])
+    total_devlivery_amount += shop_utils.delivery_charge(x["district"])
+
+print(f"Total sell {total_sell_amount} + delivery {total_devlivery_amount} = Total Collection {total_sell_amount+total_devlivery_amount}")
+
+
+
